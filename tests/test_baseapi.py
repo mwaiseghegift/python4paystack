@@ -15,7 +15,7 @@ class TestBaseAPI(unittest.TestCase):
         from paystack4python.baseapi import BaseAPI
         api = BaseAPI()
         with self.assertRaises(InvalidMethodError):
-            api._handle_request('PATCH', 'https://api.paystack.co/test')
+            api._handle_request('TRACE', 'https://api.paystack.co/test')
 
 if __name__ == '__main__':
     unittest.main()
