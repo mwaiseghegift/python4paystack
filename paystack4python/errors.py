@@ -1,3 +1,4 @@
+import requests
 
 
 class PyPaystackError(Exception):
@@ -16,6 +17,13 @@ class MissingAuthKeyError(PyPaystackError):
 class InvalidMethodError(PyPaystackError):
     """
     Invalid or unrecoginised/unimplemented HTTP request method
+    """
+    pass
+
+
+class PaystackConnectionError(PyPaystackError, requests.RequestException):
+    """
+    Paystack could not be reached, or took too long to answer
     """
     pass
 

@@ -1,4 +1,13 @@
+import json
+
 from .errors import InvalidDataError
+
+
+def encode_metadata(metadata):
+    """Paystack takes metadata as JSON text. A list is shown on the dashboard as custom fields"""
+    if metadata is None or isinstance(metadata, str):
+        return metadata
+    return json.dumps(metadata if isinstance(metadata, dict) else {"custom_fields": metadata})
 
 
 def validate_amount(amount):
@@ -15,7 +24,9 @@ def validate_amount(amount):
 
 def validate_interval(interval):
 
-    interval = interval if interval.lower() in ['hourly', 'daily', 'weekly', 'monthly', 'annually'] else None
+    interval = interval if interval.lower() in [
+        'hourly', 'daily', 'weekly', 'monthly', 'quarterly', 'biannually', 'annually'
+    ] else None
     if not interval:
         raise InvalidDataError("Please provide a valid plan interval")
     return interval
